@@ -48,3 +48,29 @@ export function isSafeImageUrl(url) {
     return false;
   }
 }
+
+export function resolveMediaUrl(rawUrl) {
+  const value = String(rawUrl || "").trim();
+  if (!value) return "";
+  if (value.startsWith("/uploads/")) {
+    return `${STORE_API_BASE}${value}`;
+  }
+  return value;
+}
+
+export async function uploadAdminImage(file) {
+  if (!file) {
+    throw new Error("اختر صورة أولاً");
+  }
+  const formData = new FormData();
+  formData.append("image", file);
+
+  return apiFetch(
+    `${ADMIN_API_BASE}/uploads`,
+    {
+      method: "POST",
+      body: formData,
+    },
+    { admin: true }
+  );
+}
