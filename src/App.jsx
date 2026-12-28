@@ -143,6 +143,7 @@ export default function App() {
 
   const [trackForm, setTrackForm] = useState({ orderId: "", phoneLast4: "" });
   const [trackResult, setTrackResult] = useState({ error: "", order: null });
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.dir = isRTL ? "rtl" : "ltr";
@@ -323,80 +324,115 @@ export default function App() {
           : "Flat 100 EGP shipping across Egypt — Inspect before receipt"}
       </div>
 
-      <header className="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur border-b border-stone-200">
+            <header className="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur border-b border-stone-200">
         <div className="max-w-6xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => setView("store")}
+            onClick={() => {
+              setView("store");
+              setMenuOpen(false);
+            }}
             className="hover:opacity-85 transition py-1"
             aria-label="HAIDY Home"
           >
             <HaidyLogo size="sm" light={false} lang={lang} />
           </button>
 
-          <nav className="flex items-center gap-2 sm:gap-3 text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => setView("store")}
-              className={
-                view === "store"
-                  ? "text-[#6E1535]"
-                  : "text-stone-600 hover:text-[#6E1535]"
-              }
-            >
-              {isRTL ? "المتجر" : "Store"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setView("story")}
-              className={
-                view === "story"
-                  ? "text-[#6E1535]"
-                  : "text-stone-600 hover:text-[#6E1535]"
-              }
-            >
-              {isRTL ? "حكاية هايدي" : "Story"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setView("track")}
-              className={
-                view === "track"
-                  ? "text-[#6E1535]"
-                  : "text-stone-600 hover:text-[#6E1535]"
-              }
-            >
-              {isRTL ? "تتبع الطلب" : "Track"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setView("admin")}
-              className={
-                view === "admin"
-                  ? "text-[#6E1535]"
-                  : "text-stone-600 hover:text-[#6E1535]"
-              }
-            >
-              {isRTL ? "الإدارة" : "Admin"}
-            </button>
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setLang((prev) => (prev === "ar" ? "en" : "ar"))}
-              className="px-2.5 py-1.5 rounded-full border border-stone-300 text-[#6E1535] bg-white hover:bg-stone-50"
+              className="px-2.5 py-1.5 rounded-full border border-stone-300 text-[#6E1535] bg-white hover:bg-stone-50 text-xs font-bold"
             >
               {isRTL ? "EN" : "عربي"}
             </button>
+
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="px-3.5 py-2 rounded-full bg-[#6E1535] text-white"
+              className="px-3.5 py-2 rounded-full bg-[#6E1535] text-white text-xs font-bold"
             >
-              {isRTL ? "السلة" : "Cart"} (
-              {cart.reduce((s, i) => s + i.qty, 0)})
+              {isRTL ? "السلة" : "Cart"} ({cart.reduce((s, i) => s + i.qty, 0)})
             </button>
-          </nav>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-label={isRTL ? "القائمة" : "Menu"}
+                className="w-9 h-9 rounded-full border border-stone-300 bg-white text-[#6E1535] flex items-center justify-center hover:bg-stone-50 text-lg font-bold leading-none"
+              >
+                ⋮
+              </button>
+
+              {menuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setMenuOpen(false)}
+                  />
+                  <div
+                    className={`absolute top-11 z-50 w-44 rounded-2xl bg-white border border-stone-200 shadow-lg py-1.5 text-xs font-bold ${
+                      isRTL ? "left-0" : "right-0"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setView("store");
+                        setMenuOpen(false);
+                      }}
+                      className={`w-full text-start px-4 py-2.5 hover:bg-[#FAF7F2] ${
+                        view === "store" ? "text-[#6E1535]" : "text-stone-700"
+                      }`}
+                    >
+                      {isRTL ? "المتجر" : "Store"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setView("story");
+                        setMenuOpen(false);
+                      }}
+                      className={`w-full text-start px-4 py-2.5 hover:bg-[#FAF7F2] ${
+                        view === "story" ? "text-[#6E1535]" : "text-stone-700"
+                      }`}
+                    >
+                      {isRTL ? "حكاية هايدي" : "Story"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setView("track");
+                        setMenuOpen(false);
+                      }}
+                      className={`w-full text-start px-4 py-2.5 hover:bg-[#FAF7F2] ${
+                        view === "track" ? "text-[#6E1535]" : "text-stone-700"
+                      }`}
+                    >
+                      {isRTL ? "تتبع الطلب" : "Track Order"}
+                    </button>
+                    <div className="my-1 border-t border-stone-100" />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setView("admin");
+                        setMenuOpen(false);
+                      }}
+                      className={`w-full text-start px-4 py-2.5 hover:bg-[#FAF7F2] ${
+                        view === "admin" ? "text-[#6E1535]" : "text-stone-700"
+                      }`}
+                    >
+                      {isRTL ? "الإدارة" : "Admin"}
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
         </div>
       </header>
+
 
       <main className="flex-1">
         {view === "admin" && (
