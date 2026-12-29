@@ -418,52 +418,54 @@ export default function AdminPanel({ onCatalogChanged, onClose }) {
       )}
 
       {tab === "products" && (
-        <form onSubmit={handleAddProduct} className="bg-white p-4 rounded-2xl border border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-3">
-  <input placeholder="اسم المنتج (عربي)" value={newProduct.nameAr} onChange={(e) => setNewProduct({ ...newProduct, nameAr: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" required />
-  <input placeholder="السعر" type="number" value={newProduct.price} onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" required />
-  <select value={newProduct.category} onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })} className="px-3 py-2 rounded-xl border text-xs">
-    {categories.filter((c) => c.id !== "all").map((c) => (
-      <option key={c.id} value={c.id}>{c.nameAr}</option>
-    ))}
-  </select>
+        <div className="space-y-4">
+          <form onSubmit={handleAddProduct} className="bg-white p-4 rounded-2xl border border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input placeholder="اسم المنتج (عربي)" value={newProduct.nameAr} onChange={(e) => setNewProduct({ ...newProduct, nameAr: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" required />
+            <input placeholder="السعر" type="number" value={newProduct.price} onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" required />
+            <select value={newProduct.category} onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })} className="px-3 py-2 rounded-xl border text-xs">
+              {categories.filter((c) => c.id !== "all").map((c) => (
+                <option key={c.id} value={c.id}>{c.nameAr}</option>
+              ))}
+            </select>
 
-  <div className="md:col-span-2 space-y-2">
-    <div className="flex flex-wrap items-center gap-2">
-      <input
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        disabled={uploadingImage}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          handleUploadProductImage(file);
-          e.target.value = "";
-        }}
-        className="text-xs"
-      />
-      {uploadingImage && <span className="text-xs text-stone-500">جاري رفع الصورة...</span>}
-    </div>
-    <input
-      placeholder="رابط الصورة (https://...) أو سيتم تعبئته تلقائياً بعد الرفع"
-      value={newProduct.image}
-      onChange={(e) => setNewProduct({ ...newProduct, image: e.target.value })}
-      className="w-full px-3 py-2 rounded-xl border text-xs"
-      required
-    />
-  </div>
+            <div className="md:col-span-2 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  disabled={uploadingImage}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    handleUploadProductImage(file);
+                    e.target.value = "";
+                  }}
+                  className="text-xs"
+                />
+                {uploadingImage && <span className="text-xs text-stone-500">جاري رفع الصورة...</span>}
+              </div>
+              <input
+                placeholder="رابط الصورة (https://...) أو سيتم تعبئته تلقائياً بعد الرفع"
+                value={newProduct.image}
+                onChange={(e) => setNewProduct({ ...newProduct, image: e.target.value })}
+                className="w-full px-3 py-2 rounded-xl border text-xs"
+                required
+              />
+            </div>
 
-  <div className="flex items-center gap-3">
-    {isSafeImageUrl(newProduct.image) && (
-      <img
-        src={resolveMediaUrl(newProduct.image)}
-        alt="معاينة المنتج"
-        className="w-12 h-14 object-cover rounded-lg border shrink-0"
-      />
-    )}
-    <button disabled={uploadingImage} className="flex-1 px-4 py-2 rounded-xl bg-[#6E1535] text-white text-xs font-bold disabled:opacity-50">
-      إضافة منتج
-    </button>
-  </div>
-</form>
+            <div className="flex items-center gap-3">
+              {isSafeImageUrl(newProduct.image) && (
+                <img
+                  src={resolveMediaUrl(newProduct.image)}
+                  alt="معاينة المنتج"
+                  className="w-12 h-14 object-cover rounded-lg border shrink-0"
+                />
+              )}
+              <button disabled={uploadingImage} className="flex-1 px-4 py-2 rounded-xl bg-[#6E1535] text-white text-xs font-bold disabled:opacity-50">
+                إضافة منتج
+              </button>
+            </div>
+          </form>
+
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {products.map((p) => (
