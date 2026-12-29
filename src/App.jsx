@@ -1058,6 +1058,16 @@ export default function App() {
         </div>
       )}
     </div>
+      <a
+        href="https://wa.me/201228035345"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="خدمة العملاء واتساب"
+        className="fixed bottom-4 left-4 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6E1535] text-white border border-[#D4AF37]/50 text-xs font-bold shadow-lg hover:bg-[#571029] transition"
+      >
+        <span>خدمة العملاء واتساب</span>
+        <span dir="ltr">01228035345</span>
+      </a>
 
   );
 }
