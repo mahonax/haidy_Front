@@ -1,8 +1,9 @@
-import React, { useEffect, useState, useCallback } from "react";
 import {
   ADMIN_API_BASE,
   apiFetch,
   setCsrfToken,
+} from "../api/client";
+
 } from "../api/client";
 
 const STATUSES = [
@@ -19,6 +20,10 @@ export default function AdminPanel({ onCatalogChanged, onClose }) {
   const [tab, setTab] = useState("orders");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const [stats, setStats] = useState(null);
   const [orders, setOrders] = useState([]);
@@ -155,6 +160,24 @@ export default function AdminPanel({ onCatalogChanged, onClose }) {
     await loadAll();
   }
 
+    async function handleUploadProductImage(file) {
+    if (!file) return;
+    setError("");
+    setUploadingImage(true);
+    try {
+      const uploaded = await uploadAdminImage(file);
+      if (!uploaded?.url || !isSafeImageUrl(uploaded.url)) {
+        throw new Error("رابط الصورة المرفوعة غير صالح.");
+      }
+      setNewProduct((prev) => ({ ...prev, image: uploaded.url }));
+    } catch (err) {
+      setError(err.message || "تعذر رفع الصورة.");
+    } finally {
+      setUploadingImage(false);
+    }
+  }
+
+  
   async function handleAddProduct(e) {
     e.preventDefault();
     setError("");
