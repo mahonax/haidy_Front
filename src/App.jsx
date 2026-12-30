@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from "react";
 import { STORE_API_BASE, apiFetch, isSafeImageUrl } from "./api/client";
 import AdminPanel from "./components/AdminPanel";
 
+
 const SHIPPING_FEE = 100;
 
 const DEFAULT_SLIDES = [
@@ -1057,7 +1058,6 @@ export default function App() {
           </div>
         </div>
       )}
-    </div>
       <a
         href="https://wa.me/201228035345"
         target="_blank"
@@ -1068,6 +1068,10 @@ export default function App() {
         <span>خدمة العملاء واتساب</span>
         <span dir="ltr">01228035345</span>
       </a>
+
+
+    </div>
+
 
   );
 }
