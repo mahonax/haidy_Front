@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { STORE_API_BASE, apiFetch, isSafeImageUrl } from "./api/client";
 import AdminPanel from "./components/AdminPanel";
-
+import HaidyLogo from "./HaidyLogo";
 
 const SHIPPING_FEE = 100;
 
@@ -32,76 +32,6 @@ const DEFAULT_STORY = {
     "Haidy believes every woman has her own radiance — fashion is not merely clothing, but a signature expression of identity and grace.",
 };
 
-function HaidyLogo({ size = "md", light = false, lang = "ar" }) {
-  const textColor = light ? "#F4ECE1" : "#6E1535";
-  const accentColor = light ? "#E8D8C4" : "#6E1535";
-  const scale =
-    size === "lg" ? "scale-110" : size === "sm" ? "scale-95" : "scale-100";
-
-  return (
-    <span
-      className={`inline-flex flex-col items-center justify-center leading-none select-none ${scale}`}
-      style={{ color: textColor }}
-    >
-      <svg
-        width={size === "lg" ? 28 : 20}
-        height={size === "lg" ? 28 : 20}
-        viewBox="0 0 64 64"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="mb-0.5"
-        aria-hidden="true"
-      >
-        <path
-          d="M32 6L46 16L42 33L32 40L22 33L18 16L32 6Z"
-          stroke={accentColor}
-          strokeWidth="3.2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M32 13L40 19L37 29L32 33L27 29L24 19L32 13Z"
-          stroke={accentColor}
-          strokeWidth="2.8"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M32 19V33M25 22L32 27L39 22"
-          stroke={accentColor}
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M32 40V56"
-          stroke={accentColor}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M32 47C24 47 19 43 17 38C23 38 28 41 32 47Z"
-          stroke={accentColor}
-          strokeWidth="2.6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M32 47C40 47 45 43 47 38C41 38 36 41 32 47Z"
-          stroke={accentColor}
-          strokeWidth="2.6"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className="font-black text-sm tracking-widest leading-none">
-        HAIDY
-      </span>
-      <span
-        className="text-[9px] font-semibold tracking-normal opacity-85 mt-0.5"
-        style={{ color: accentColor }}
-      >
-        {lang === "ar" ? "هايدي" : "Haidy"}
-      </span>
-    </span>
-  );
-}
 
 export default function App() {
   const [lang, setLang] = useState("ar");
@@ -328,7 +258,7 @@ export default function App() {
           : "Flat 100 EGP shipping across Egypt — Inspect before receipt"}
       </div>
 
-            <header className="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur border-b border-stone-200">
+                <header className="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur border-b border-stone-200">
         <div className="max-w-6xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between gap-3">
           <button
             type="button"
@@ -416,19 +346,6 @@ export default function App() {
                     >
                       {isRTL ? "تتبع الطلب" : "Track Order"}
                     </button>
-                    <div className="my-1 border-t border-stone-100" />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setView("admin");
-                        setMenuOpen(false);
-                      }}
-                      className={`w-full text-start px-4 py-2.5 hover:bg-[#FAF7F2] ${
-                        view === "admin" ? "text-[#6E1535]" : "text-stone-700"
-                      }`}
-                    >
-                      {isRTL ? "الإدارة" : "Admin"}
-                    </button>
                   </div>
                 </>
               )}
@@ -436,6 +353,7 @@ export default function App() {
           </div>
         </div>
       </header>
+
 
 
       <main className="flex-1">
