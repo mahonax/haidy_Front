@@ -1061,6 +1061,7 @@ export default function App() {
           </div>
         </div>
       )}
+
       <footer className="bg-[#6E1535] text-[#F4ECE1] mt-16">
         <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <HaidyLogo size="md" light={true} lang={lang} />
@@ -1101,6 +1102,17 @@ export default function App() {
         </div>
       </footer>
 
-
+      <a
+        href="https://wa.me"
+        target="_blank"
+        rel="noreferrer"
+        aria-label={isRTL ? "خدمة العملاء واتساب" : "WhatsApp Support"}
+        className="fixed bottom-4 left-4 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6E1535] text-white border border-[#D4AF37]/50 text-xs font-bold shadow-lg hover:bg-[#571029] transition"
+      >
+        <span>{isRTL ? "خدمة العملاء واتساب" : "WhatsApp Support"}</span>
+        <span dir="ltr">01228035345</span>
+      </a>
+    </div>
   );
 }
+
