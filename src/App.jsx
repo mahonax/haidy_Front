@@ -107,7 +107,9 @@ export default function App() {
   const [lang, setLang] = useState("ar");
   const isRTL = lang === "ar";
 
-  const [view, setView] = useState("store"); // store | track | story | admin
+  const [view, setView] = useState(() =>
+    window.location.hash === "#haidy-admin" ? "admin" : "store"
+  );
   const [categories, setCategories] = useState([
     { id: "all", nameAr: "الكل", nameEn: "All" },
   ]);
@@ -117,6 +119,7 @@ export default function App() {
   const [story, setStory] = useState(DEFAULT_STORY);
   const [activeCategory, setActiveCategory] = useState("all");
   const [loadingCatalog, setLoadingCatalog] = useState(true);
+
 
   const [selectedSizes, setSelectedSizes] = useState({});
   const [selectedVariants, setSelectedVariants] = useState({});
